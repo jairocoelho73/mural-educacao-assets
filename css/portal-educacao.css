@@ -50,9 +50,39 @@
     --sme-mobile-logo: 95px;
 
     /* BANNER QUARTA PEDAGOGICA */
-    --sme-banner-largura: 100%;
-    --sme-banner-maximo: 1100px;
-    --sme-mobile-banner: 100%;
+    /* BANNER QUARTA PEDAGOGICA */
+
+.sme-banner {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.sme-banner img {
+    display: block;
+    width: 100%;
+    max-width: var(--sme-banner-maximo, 1100px);
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* BANNER NO CELULAR */
+
+@media (max-width: 600px) {
+    .sme-banner {
+        padding: 0;
+    }
+
+    .sme-banner img {
+        width: 100%;
+        max-width: 100%;
+    }
+
 }
 
 /* ==========================================
