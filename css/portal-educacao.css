@@ -214,3 +214,133 @@ body {
         transition: none;
     }
 }
+/* ==========================================
+   MURAL DIGITAL - CABECALHO E BANNER
+   CONTROLADOR CENTRALIZADO
+   ========================================== */
+
+:root {
+
+    /* CORES */
+    --sme-header-verde: #0F7C60;
+    --sme-header-fundo: #B0D9D3;
+
+    /* COMPUTADOR */
+    --sme-header-altura: 280px;
+    --sme-header-titulo: 80px;
+    --sme-header-logo: 150px;
+    --sme-banner-largura: 1000px;
+
+    /* CELULAR */
+    --sme-mobile-altura: 140px;
+    --sme-mobile-titulo: 36px;
+    --sme-mobile-logo: 75px;
+    --sme-mobile-banner: 100%;
+}
+
+/* CABECALHO INSTITUCIONAL */
+
+.sme-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    min-height: var(--sme-header-altura);
+    padding: 20px;
+    background-color: var(--sme-header-fundo);
+    background-image: url('../img/identidade/fundo-cabecalho.png');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.sme-header-conteudo {
+    text-align: center;
+}
+
+.sme-header-titulo {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: var(--sme-header-titulo);
+    font-weight: 900;
+    color: var(--sme-header-verde);
+    line-height: 1.1;
+}
+
+.sme-header-identificacao {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--sme-header-verde);
+}
+
+.sme-header-logo {
+    display: block;
+    width: var(--sme-header-logo);
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* BANNER QUARTA PEDAGOGICA */
+
+.sme-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 8px 0;
+}
+
+.sme-banner img {
+    display: block;
+    width: 100%;
+    max-width: var(--sme-banner-largura);
+    height: auto;
+    object-fit: contain;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .sme-header {
+        min-height: var(--sme-mobile-altura);
+        gap: 14px;
+        padding: 12px 8px;
+    }
+
+    .sme-header-titulo {
+        font-size: var(--sme-mobile-titulo);
+    }
+
+    .sme-header-logo {
+        width: var(--sme-mobile-logo);
+    }
+
+    .sme-header-identificacao {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .sme-banner {
+        padding: 4px 0;
+    }
+
+    .sme-banner img {
+        width: var(--sme-mobile-banner);
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 340px) {
+    .sme-header-titulo {
+        font-size: 28px;
+    }
+
+    .sme-header-logo {
+        width: 60px;
+    }
+}
