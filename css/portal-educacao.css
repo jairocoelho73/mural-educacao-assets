@@ -343,4 +343,94 @@ body {
     .sme-header-logo {
         width: 60px;
     }
+}/* ==========================================
+   CABECALHO INSTITUCIONAL E BANNER
+   Versao 2.0
+   ========================================== */
+
+:root {
+    --sme-header-altura: 260px;
+    --sme-header-altura-mobile: 155px;
+    --sme-header-titulo: 76px;
+    --sme-header-logo: 145px;
+    --sme-banner-largura: 100%;
+    --sme-banner-maximo: 1100px;
+}
+
+/* CABECALHO INSTITUCIONAL */
+
+.sme-header {
+    width: 100%;
+    min-height: var(--sme-header-altura);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 8vw, 140px);
+    padding: 16px;
+    background: #B0D9D3
+        url("../img/identidade/fundo-cabecalho.png")
+        center center / cover no-repeat;
+}
+
+.sme-header-titulo {
+    margin: 0;
+    color: var(--sme-verde-escuro);
+    font-size: var(--sme-header-titulo);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.sme-header-logo {
+    display: block;
+    width: var(--sme-header-logo);
+    max-width: 30%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* BANNER QUARTA PEDAGOGICA */
+
+.sme-banner {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    text-align: center;
+}
+
+.sme-banner img {
+    display: block;
+    width: var(--sme-banner-largura);
+    max-width: var(--sme-banner-maximo);
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .sme-header {
+        min-height: var(--sme-header-altura-mobile);
+        gap: 12px;
+        padding: 12px 8px;
+    }
+
+    .sme-header-titulo {
+        font-size: clamp(20px, 9vw, 38px);
+    }
+
+    .sme-header-logo {
+        width: 90px;
+        max-width: 28%;
+    }
+
+    .sme-banner {
+        padding: 4px 0;
+    }
+
+    .sme-banner img {
+        width: 100%;
+        max-width: 100%;
+    }
 }
