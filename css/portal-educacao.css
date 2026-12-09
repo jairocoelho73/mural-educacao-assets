@@ -8,7 +8,8 @@
 :root {
     --sme-verde: #367962;
     --sme-verde-escuro: #0F7C60;
-    --sme-fundo: #FFE8A3;
+    --sme-icone-tamanho: 100px;
+    --sme-fundo: #F4FAF7;
     --sme-borda: #C9DFD4;
     --sme-radius: 14px;
 }
