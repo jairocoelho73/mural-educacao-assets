@@ -318,7 +318,8 @@ body {
 
     .sme-header-logo {
         width: var(--sme-mobile-logo);
-        max-width: 28%;
+        max-width: 35%;
+        height: auto;
         max-height: 100%;
     }
 
