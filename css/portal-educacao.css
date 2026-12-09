@@ -110,4 +110,16 @@ html, body {
         transition: none;
     }
 }
+/* ICONES ORIGINAIS - CARREGAMENTO DIRETO */
 
+.sme-card-v2 img.sme-icone-img {
+    display: block;
+    width: var(--sme-icone-tamanho, 80px);
+    height: var(--sme-icone-tamanho, 80px);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sme-card-v2:hover img.sme-icone-img {
+    filter: brightness(0) invert(1);
+}
