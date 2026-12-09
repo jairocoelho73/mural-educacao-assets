@@ -2,14 +2,16 @@
 /* ==========================================
    MURAL DIGITAL - EDUCACAO
    Folha de estilos centralizada
-   Versao 2.0
+   Versao 3.0
    ========================================== */
 
-/* CONFIGURACOES GLOBAIS */
+/* ==========================================
+   01 - CONTROLADOR GLOBAL
+   ========================================== */
 
 :root {
 
-    /* DIMENSOES */
+    /* CARTOES */
     --sme-card-altura: 180px;
     --sme-radius: 23px;
     --sme-icone-tamanho: 85px;
@@ -34,9 +36,28 @@
 
     /* ANIMACAO */
     --sme-transicao: 0.3s;
+
+    /* CABECALHO - COMPUTADOR */
+    --sme-header-altura: 260px;
+    --sme-header-titulo: 76px;
+    --sme-header-logo: 145px;
+    --sme-header-verde: #0F7C60;
+    --sme-header-fundo: #B0D9D3;
+
+    /* CABECALHO - CELULAR */
+    --sme-mobile-altura: 100px;
+    --sme-mobile-titulo: 32px;
+    --sme-mobile-logo: 75px;
+
+    /* BANNER QUARTA PEDAGOGICA */
+    --sme-banner-largura: 100%;
+    --sme-banner-maximo: 1100px;
+    --sme-mobile-banner: 100%;
 }
 
-/* NORMALIZACAO */
+/* ==========================================
+   02 - NORMALIZACAO
+   ========================================== */
 
 * {
     box-sizing: border-box;
@@ -52,7 +73,9 @@ body {
     background: transparent;
 }
 
-/* CARTOES DE ACESSO */
+/* ==========================================
+   03 - CARTOES DE ACESSO
+   ========================================== */
 
 .sme-card {
     display: flex;
@@ -95,7 +118,9 @@ body {
     outline-offset: -5px;
 }
 
-/* ICONES SVG ANTIGOS */
+/* ==========================================
+   04 - ICONES
+   ========================================== */
 
 .sme-icone {
     display: block;
@@ -112,8 +137,6 @@ body {
     stroke-linejoin: round;
 }
 
-/* ICONES ORIGINAIS HOSPEDADOS NO GITHUB */
-
 .sme-card-v2 img.sme-icone-img {
     display: block;
 
@@ -129,14 +152,14 @@ body {
     transition: filter var(--sme-transicao);
 }
 
-/* ICONES BRANCOS NO HOVER */
-
 .sme-card-v2:hover img.sme-icone-img,
 .sme-card-v2:focus-visible img.sme-icone-img {
     filter: brightness(0) invert(1);
 }
 
-/* TITULOS */
+/* ==========================================
+   05 - TIPOGRAFIA DOS CARTOES
+   ========================================== */
 
 .sme-titulo {
     font-size: var(--sme-titulo-tamanho);
@@ -146,8 +169,6 @@ body {
     color: inherit;
 }
 
-/* SUBTITULOS - COMPATIBILIDADE */
-
 .sme-acesso,
 .sme-subtitulo {
     font-size: var(--sme-subtitulo-tamanho);
@@ -156,7 +177,142 @@ body {
     color: inherit;
 }
 
-/* RESPONSIVIDADE HORIZONTAL */
+/* ==========================================
+   06 - CABECALHO INSTITUCIONAL
+   ========================================== */
+
+.sme-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: var(--sme-header-altura);
+    max-height: 100%;
+    min-height: 0;
+
+    gap: clamp(12px, 8vw, 140px);
+    padding: 8px;
+
+    background: transparent;
+}
+
+.sme-header-conteudo {
+    text-align: center;
+}
+
+.sme-header-titulo {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--sme-fonte);
+    font-size: clamp(24px, 6vw, var(--sme-header-titulo));
+    font-weight: 900;
+    line-height: 1.1;
+
+    color: var(--sme-header-verde);
+}
+
+.sme-header-logo {
+    display: block;
+
+    width: var(--sme-header-logo);
+    max-width: 28%;
+    height: auto;
+    max-height: 100%;
+
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.sme-header-identificacao {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--sme-header-verde);
+}
+
+/* ==========================================
+   07 - BANNER QUARTA PEDAGOGICA
+   ========================================== */
+
+.sme-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.sme-banner a {
+    display: block;
+    width: 100%;
+    max-width: var(--sme-banner-maximo);
+}
+
+.sme-banner img {
+    display: block;
+
+    width: var(--sme-banner-largura);
+    max-width: var(--sme-banner-maximo);
+    height: auto;
+
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* ==========================================
+   08 - RESPONSIVIDADE DO CABECALHO E BANNER
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .sme-header {
+        height: var(--sme-mobile-altura);
+        max-height: 100%;
+        min-height: 0;
+        gap: 10px;
+        padding: 4px;
+    }
+
+    .sme-header-titulo {
+        font-size: clamp(
+            18px,
+            7.5vw,
+            var(--sme-mobile-titulo)
+        );
+    }
+
+    .sme-header-logo {
+        width: var(--sme-mobile-logo);
+        max-width: 28%;
+        max-height: 100%;
+    }
+
+    .sme-header-identificacao {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .sme-banner {
+        padding: 0;
+    }
+
+    .sme-banner img {
+        width: var(--sme-mobile-banner);
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* ==========================================
+   09 - RESPONSIVIDADE DOS CARTOES
+   ========================================== */
 
 @media (max-width: 170px) {
 
@@ -173,8 +329,6 @@ body {
         font-size: 12px;
     }
 }
-
-/* RESPONSIVIDADE VERTICAL */
 
 @media (max-height: 150px) {
 
@@ -205,7 +359,9 @@ body {
     }
 }
 
-/* ACESSIBILIDADE */
+/* ==========================================
+   10 - ACESSIBILIDADE
+   ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -214,257 +370,5 @@ body {
         transition: none;
     }
 }
-/* ==========================================
-   MURAL DIGITAL - CABECALHO E BANNER
-   CONTROLADOR CENTRALIZADO
-   ========================================== */
 
-:root {
-
-    /* CORES */
-    --sme-header-verde: #0F7C60;
-    --sme-header-fundo: #B0D9D3;
-
-    /* COMPUTADOR */
-    --sme-header-altura: 280px;
-    --sme-header-titulo: 80px;
-    --sme-header-logo: 150px;
-    --sme-banner-largura: 1000px;
-
-    /* CELULAR */
-    --sme-mobile-altura: 140px;
-    --sme-mobile-titulo: 36px;
-    --sme-mobile-logo: 75px;
-    --sme-mobile-banner: 100%;
-}
-
-/* CABECALHO INSTITUCIONAL */
-
-.sme-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 60px;
-    width: 100%;
-    min-height: var(--sme-header-altura);
-    padding: 20px;
-    background-color: var(--sme-header-fundo);
-    background-image: url('../img/identidade/fundo-cabecalho.png');
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-}
-
-.sme-header-conteudo {
-    text-align: center;
-}
-
-.sme-header-titulo {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    font-size: var(--sme-header-titulo);
-    font-weight: 900;
-    color: var(--sme-header-verde);
-    line-height: 1.1;
-}
-
-.sme-header-identificacao {
-    margin: 8px 0 0;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--sme-header-verde);
-}
-
-.sme-header-logo {
-    display: block;
-    width: var(--sme-header-logo);
-    height: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-/* BANNER QUARTA PEDAGOGICA */
-
-.sme-banner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 8px 0;
-}
-
-.sme-banner img {
-    display: block;
-    width: 100%;
-    max-width: var(--sme-banner-largura);
-    height: auto;
-    object-fit: contain;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 600px) {
-
-    .sme-header {
-        min-height: var(--sme-mobile-altura);
-        gap: 14px;
-        padding: 12px 8px;
-    }
-
-    .sme-header-titulo {
-        font-size: var(--sme-mobile-titulo);
-    }
-
-    .sme-header-logo {
-        width: var(--sme-mobile-logo);
-    }
-
-    .sme-header-identificacao {
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-
-    .sme-banner {
-        padding: 4px 0;
-    }
-
-    .sme-banner img {
-        width: var(--sme-mobile-banner);
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 340px) {
-    .sme-header-titulo {
-        font-size: 28px;
-    }
-
-    .sme-header-logo {
-        width: 60px;
-    }
-}/* ==========================================
-   CABECALHO INSTITUCIONAL E BANNER
-   Versao 2.0
-   ========================================== */
-
-:root {
-    --sme-header-altura: 260px;
-    --sme-header-altura-mobile: 155px;
-    --sme-header-titulo: 76px;
-    --sme-header-logo: 145px;
-    --sme-banner-largura: 100%;
-    --sme-banner-maximo: 1100px;
-}
-
-/* CABECALHO INSTITUCIONAL */
-
-.sme-header {
-    width: 100%;
-    min-height: var(--sme-header-altura);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(16px, 8vw, 140px);
-    padding: 16px;
-    background: transparent;
-}
-
-.sme-header-titulo {
-    margin: 0;
-    color: var(--sme-verde-escuro);
-    font-size: var(--sme-header-titulo);
-    font-weight: 900;
-    line-height: 1.1;
-}
-
-.sme-header-logo {
-    display: block;
-    width: var(--sme-header-logo);
-    max-width: 30%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* BANNER QUARTA PEDAGOGICA */
-
-.sme-banner {
-    display: block;
-    width: 100%;
-    padding: 8px 0;
-    text-align: center;
-}
-
-.sme-banner img {
-    display: block;
-    width: var(--sme-banner-largura);
-    max-width: var(--sme-banner-maximo);
-    height: auto;
-    margin: 0 auto;
-    object-fit: contain;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 600px) {
-
-    .sme-header {
-        min-height: var(--sme-header-altura-mobile);
-        gap: 12px;
-        padding: 12px 8px;
-    }
-
-    .sme-header-titulo {
-        font-size: clamp(20px, 9vw, 38px);
-    }
-
-    .sme-header-logo {
-        width: 90px;
-        max-width: 28%;
-    }
-
-    .sme-banner {
-        padding: 4px 0;
-    }
-
-    .sme-banner img {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-/* ==========================================
-   AJUSTE RESPONSIVO DO CABECALHO
-   ========================================== */
-
-@media (max-width: 600px) {
-
-    .sme-header {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        padding: 8px;
-        overflow: hidden;
-    }
-
-    .sme-header-titulo {
-        font-size: clamp(20px, 7vw, 32px);
-        line-height: 1.1;
-        margin: 0;
-        padding: 0;
-    }
-
-    .sme-header-logo {
-        display: block;
-        width: 75px;
-        height: auto;
-        max-height: 100%;
-        object-fit: contain;
-        flex-shrink: 0;
-        margin: 0;
-    }
-}
+/* FIM - VERSAO 3.0 */
