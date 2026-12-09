@@ -246,12 +246,10 @@ body {
 
 .sme-header-logo {
     display: block;
-
     width: var(--sme-header-logo);
-    max-width: 28%;
+    max-width: 100%;
     height: auto;
     max-height: 100%;
-
     object-fit: contain;
     flex-shrink: 0;
     margin: 0;
