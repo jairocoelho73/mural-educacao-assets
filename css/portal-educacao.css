@@ -2,33 +2,53 @@
 /* ==========================================
    MURAL DIGITAL - EDUCACAO
    Folha de estilos centralizada
-   Versao 1.0
+   Versao 2.0
    ========================================== */
 
+/* CONFIGURACOES GLOBAIS */
+
 :root {
+
+    /* DIMENSOES */
     --sme-card-altura: 180px;
     --sme-radius: 23px;
+    --sme-icone-tamanho: 85px;
+    --sme-icone-antigo: 44px;
+
+    /* TIPOGRAFIA */
     --sme-titulo-tamanho: 18px;
+    --sme-subtitulo-tamanho: 13px;
+    --sme-fonte: Arial, sans-serif;
+
+    /* CORES */
     --sme-fundo: #E2F0E9;
     --sme-verde: #367962;
-
     --sme-verde-escuro: #0F7C60;
-    --sme-icone-tamanho: 80px;
-    --sme-fundo_2: #F4FAF7;
     --sme-borda: #C9DFD4;
-    --sme-radius: 14px;
+    --sme-hover-texto: #FFFFFF;
+
+    /* ESPACAMENTOS */
+    --sme-espaco-icone: 8px;
+    --sme-espaco-titulo: 6px;
+    --sme-padding: 12px;
+
+    /* ANIMACAO */
+    --sme-transicao: 0.3s;
 }
+
+/* NORMALIZACAO */
 
 * {
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--sme-fonte);
     background: transparent;
 }
 
@@ -39,17 +59,26 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     width: 100%;
-    height: 100%;
+    height: var(--sme-card-altura);
+    max-height: 100%;
     min-height: 0;
-    padding: 12px 8px;
+
+    padding: var(--sme-padding) 8px;
+
     background: var(--sme-fundo);
     border: 1px solid var(--sme-borda);
     border-radius: var(--sme-radius);
+
     text-decoration: none;
     text-align: center;
     color: var(--sme-verde);
-    transition: background .3s, color .3s;
+
+    transition:
+        background var(--sme-transicao),
+        color var(--sme-transicao),
+        border-color var(--sme-transicao);
 }
 
 /* INTERATIVIDADE */
@@ -57,15 +86,25 @@ html, body {
 .sme-card:hover,
 .sme-card:focus-visible {
     background: var(--sme-verde-escuro);
-    color: white;
+    border-color: var(--sme-verde-escuro);
+    color: var(--sme-hover-texto);
 }
 
-/* ICONES */
+.sme-card:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+/* ICONES SVG ANTIGOS */
 
 .sme-icone {
-    width: 44px;
-    height: 44px;
-    margin-bottom: 8px;
+    display: block;
+    width: var(--sme-icone-antigo);
+    height: var(--sme-icone-antigo);
+    margin-bottom: var(--sme-espaco-icone);
+
+    flex-shrink: 0;
+
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
@@ -73,30 +112,86 @@ html, body {
     stroke-linejoin: round;
 }
 
-/* TIPOGRAFIA */
+/* ICONES ORIGINAIS HOSPEDADOS NO GITHUB */
 
-.sme-titulo {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 6px;
+.sme-card-v2 img.sme-icone-img {
+    display: block;
+
+    width: var(--sme-icone-tamanho);
+    height: var(--sme-icone-tamanho);
+
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    margin-bottom: var(--sme-espaco-icone);
+
+    transition: filter var(--sme-transicao);
 }
 
-.sme-acesso {
-    font-size: 12px;
+/* ICONES BRANCOS NO HOVER */
+
+.sme-card-v2:hover img.sme-icone-img,
+.sme-card-v2:focus-visible img.sme-icone-img {
+    filter: brightness(0) invert(1);
+}
+
+/* TITULOS */
+
+.sme-titulo {
+    font-size: var(--sme-titulo-tamanho);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: var(--sme-espaco-titulo);
+    color: inherit;
+}
+
+/* SUBTITULOS - COMPATIBILIDADE */
+
+.sme-acesso,
+.sme-subtitulo {
+    font-size: var(--sme-subtitulo-tamanho);
+    font-weight: 400;
+    line-height: 1.2;
+    color: inherit;
+}
+
+/* RESPONSIVIDADE HORIZONTAL */
+
+@media (max-width: 170px) {
+
+    .sme-card {
+        padding: 8px 5px;
+    }
+
+    .sme-titulo {
+        font-size: min(var(--sme-titulo-tamanho), 15px);
+    }
+
+    .sme-acesso,
+    .sme-subtitulo {
+        font-size: 12px;
+    }
 }
 
 /* RESPONSIVIDADE VERTICAL */
 
-@media (max-height: 120px) {
+@media (max-height: 150px) {
+
     .sme-card {
         padding: 5px;
+    }
+
+    .sme-card-v2 img.sme-icone-img {
+        width: min(var(--sme-icone-tamanho), 50px);
+        height: min(var(--sme-icone-tamanho), 50px);
+        margin-bottom: 4px;
     }
 
     .sme-icone {
         width: 30px;
         height: 30px;
         margin-bottom: 4px;
-        flex-shrink: 0;
     }
 
     .sme-titulo {
@@ -104,7 +199,8 @@ html, body {
         margin-bottom: 3px;
     }
 
-    .sme-acesso {
+    .sme-acesso,
+    .sme-subtitulo {
         font-size: 11px;
     }
 }
@@ -112,21 +208,9 @@ html, body {
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
-    .sme-card {
+
+    .sme-card,
+    .sme-card-v2 img.sme-icone-img {
         transition: none;
     }
 }
-/* ICONES ORIGINAIS - CARREGAMENTO DIRETO */
-
-.sme-card-v2 img.sme-icone-img {
-    display: block;
-    width: var(--sme-icone-tamanho, 80px);
-    height: var(--sme-icone-tamanho, 80px);
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.sme-card-v2:hover img.sme-icone-img {
-    filter: brightness(0) invert(1);
-}
-
