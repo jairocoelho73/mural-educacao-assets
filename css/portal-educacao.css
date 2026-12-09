@@ -6,10 +6,16 @@
    ========================================== */
 
 :root {
+    --sme-icone-tamanho: 85px;
+    --sme-card-altura: 180px;
+    --sme-radius: 23px;
+    --sme-titulo-tamanho: 18px;
+    --sme-fundo: #E2F0E9;
     --sme-verde: #367962;
+
     --sme-verde-escuro: #0F7C60;
     --sme-icone-tamanho: 80px;
-    --sme-fundo: #F4FAF7;
+    --sme-fundo_2: #F4FAF7;
     --sme-borda: #C9DFD4;
     --sme-radius: 14px;
 }
@@ -124,3 +130,4 @@ html, body {
 .sme-card-v2:hover img.sme-icone-img {
     filter: brightness(0) invert(1);
 }
+
