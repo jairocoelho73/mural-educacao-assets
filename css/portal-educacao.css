@@ -1,1 +1,113 @@
 
+/* ==========================================
+   MURAL DIGITAL - EDUCACAO
+   Folha de estilos centralizada
+   Versao 1.0
+   ========================================== */
+
+:root {
+    --sme-verde: #367962;
+    --sme-verde-escuro: #0F7C60;
+    --sme-fundo: #F4FAF7;
+    --sme-borda: #C9DFD4;
+    --sme-radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: transparent;
+}
+
+/* CARTOES DE ACESSO */
+
+.sme-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 12px 8px;
+    background: var(--sme-fundo);
+    border: 1px solid var(--sme-borda);
+    border-radius: var(--sme-radius);
+    text-decoration: none;
+    text-align: center;
+    color: var(--sme-verde);
+    transition: background .3s, color .3s;
+}
+
+/* INTERATIVIDADE */
+
+.sme-card:hover,
+.sme-card:focus-visible {
+    background: var(--sme-verde-escuro);
+    color: white;
+}
+
+/* ICONES */
+
+.sme-icone {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* TIPOGRAFIA */
+
+.sme-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.sme-acesso {
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE VERTICAL */
+
+@media (max-height: 120px) {
+    .sme-card {
+        padding: 5px;
+    }
+
+    .sme-icone {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 4px;
+        flex-shrink: 0;
+    }
+
+    .sme-titulo {
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .sme-acesso {
+        font-size: 11px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .sme-card {
+        transition: none;
+    }
+}
+
