@@ -367,9 +367,7 @@ body {
     justify-content: center;
     gap: clamp(16px, 8vw, 140px);
     padding: 16px;
-    background: #B0D9D3
-        url("../img/identidade/fundo-cabecalho.png")
-        center center / cover no-repeat;
+    background: transparent;
 }
 
 .sme-header-titulo {
