@@ -649,3 +649,21 @@ body {
         transition: none;
     }
 }   
+/* IDENTIDADE MURAL DIGITAL */
+
+.sme-header-mural {
+    display: block;
+    width: 480px;
+    max-width: 65%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .sme-header-mural {
+        width: 220px;
+        max-width: 65%;
+    }
+}   
