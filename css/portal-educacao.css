@@ -99,6 +99,7 @@ body {
     height: 100%;
     margin: 0;
     padding: 0;
+    overflow: hidden;
     font-family: var(--sme-fonte);
     background: transparent;
 }
@@ -666,4 +667,17 @@ body {
         width: 220px;
         max-width: 65%;
     }
+}  
+/* PREVENCAO DE ROLAGEM INTERNA */
+
+.sme-header {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sme-header-mural,
+.sme-header-logo {
+    max-height: 100%;
+    object-fit: contain;
 }   
