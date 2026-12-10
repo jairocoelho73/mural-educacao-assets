@@ -401,3 +401,251 @@ body {
 }
 
 /* FIM - VERSAO 3.0 */
+
+/* ==========================================
+   MURAL DIGITAL - NAVEGACAO PERSONALIZADA
+   Versao 1.0
+   ========================================== */
+
+:root {
+
+    /* CORES DA NAVEGACAO */
+    --sme-nav-fundo: #B0D9D3;
+    --sme-nav-verde: #0F7C60;
+    --sme-nav-texto: #174D40;
+    --sme-nav-branco: #FFFFFF;
+
+    /* DIMENSOES - COMPUTADOR */
+    --sme-nav-altura: 70px;
+    --sme-nav-logo: 52px;
+    --sme-nav-titulo: 17px;
+    --sme-nav-menu: 15px;
+    --sme-nav-radius: 8px;
+    --sme-nav-espaco: 8px;
+
+    /* DIMENSOES - CELULAR */
+    --sme-nav-mobile-altura: 64px;
+    --sme-nav-mobile-logo: 46px;
+    --sme-nav-mobile-titulo: 15px;
+
+    /* ANIMACAO */
+    --sme-nav-transicao: 0.25s;
+}
+
+/* BARRA DE NAVEGACAO */
+
+.sme-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: var(--sme-nav-altura);
+    padding: 8px 24px;
+    gap: 20px;
+
+    background: var(--sme-nav-fundo);
+    color: var(--sme-nav-texto);
+
+    font-family: Arial, sans-serif;
+
+    transition:
+        background var(--sme-nav-transicao),
+        color var(--sme-nav-transicao);
+}
+
+/* IDENTIDADE VISUAL */
+
+.sme-nav-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: inherit;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.sme-nav-logo {
+    display: block;
+    width: var(--sme-nav-logo);
+    height: var(--sme-nav-logo);
+    object-fit: contain;
+}
+
+.sme-nav-titulo {
+    font-size: var(--sme-nav-titulo);
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+}
+
+.sme-nav-titulo span {
+    display: inline;
+}
+
+/* LINKS DO MENU */
+
+.sme-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sme-nav-espaco);
+}
+
+.sme-nav-links a {
+    display: block;
+    padding: 11px 12px;
+
+    font-size: var(--sme-nav-menu);
+    font-weight: 500;
+
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: var(--sme-nav-radius);
+
+    transition:
+        background var(--sme-nav-transicao),
+        color var(--sme-nav-transicao);
+}
+
+/* HOVER DOS MENUS */
+
+.sme-nav-links a:hover,
+.sme-nav-links a:focus-visible {
+    background: var(--sme-nav-verde);
+    color: var(--sme-nav-branco);
+}
+
+.sme-nav-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+/* ESTADO AO ROLAR A PAGINA */
+
+.sme-nav.sme-nav-rolagem {
+    background: var(--sme-nav-verde);
+    color: var(--sme-nav-branco);
+}
+
+.sme-nav-rolagem .sme-nav-links a:hover,
+.sme-nav-rolagem .sme-nav-links a:focus-visible {
+    background: var(--sme-nav-branco);
+    color: var(--sme-nav-verde);
+}
+
+/* BOTAO HAMBURGUER */
+
+.sme-nav-toggle {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+
+    color: inherit;
+    cursor: pointer;
+}
+
+.sme-nav-toggle svg {
+    width: 26px;
+    height: 26px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .sme-nav {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+
+        min-height: var(--sme-nav-mobile-altura);
+        padding: 8px 12px;
+        gap: 10px;
+
+        background: var(--sme-nav-verde);
+        color: var(--sme-nav-branco);
+    }
+
+    .sme-nav-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .sme-nav-marca {
+        flex: 1;
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .sme-nav-logo {
+        width: var(--sme-nav-mobile-logo);
+        height: var(--sme-nav-mobile-logo);
+    }
+
+    .sme-nav-titulo {
+        font-size: var(--sme-nav-mobile-titulo);
+    }
+
+    .sme-nav-titulo span {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .sme-nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        padding: 8px 0;
+        gap: 4px;
+
+        border-top: 1px solid #FFFFFF40;
+    }
+
+    .sme-nav-links.sme-nav-aberto {
+        display: flex;
+    }
+
+    .sme-nav-links a {
+        padding: 12px;
+        white-space: normal;
+    }
+
+    .sme-nav-links a:hover,
+    .sme-nav-links a:focus-visible {
+        background: var(--sme-nav-branco);
+        color: var(--sme-nav-verde);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sme-nav,
+    .sme-nav-links a {
+        transition: none;
+    }
+}   
