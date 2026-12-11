@@ -14,3 +14,26 @@
 .sme-acess :focus-visible { outline:3px solid #b8860b;outline-offset:3px; }
 .sme-acess .sme-status { margin:6px 0; font-size:13px; }
 @media(max-width:600px){.sme-acess .sme-controles{gap:6px}.sme-acess select{width:100%}}
+/* Padronização dos textos institucionais */
+
+.sme-leitura {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+.sme-leitura h1 {
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.sme-leitura p {
+    text-align: justify;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+    .sme-leitura p {
+        text-align: left;
+    }
+}
