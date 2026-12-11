@@ -1,0 +1,16 @@
+.sme-leitura { --sme-zoom: 1; overflow-wrap: anywhere; }
+.sme-leitura[data-sme-zoom] { zoom: var(--sme-zoom); }
+.sme-leitura[data-sme-contraste], .sme-leitura[data-sme-contraste] * { background-color:#111 !important; color:#fff !important; }
+.sme-leitura[data-sme-contraste] a { color:#ffdf65 !important; text-decoration:underline; }
+.sme-leitura .sme-lendo { outline:2px solid #b8860b; outline-offset:3px; background:#fff4c2; }
+.sme-acess { font:14px/1.5 Arial,sans-serif; color:#222; margin:0 0 16px; }
+.sme-acess summary { cursor:pointer; color:#1351b4; font-weight:bold; padding:8px 0; }
+.sme-acess .sme-controles { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.sme-acess button,.sme-acess select { font:inherit; padding:8px 12px; border:1px solid #1351b4; border-radius:8px; background:white; color:#1351b4; max-width:100%; cursor:pointer; }
+.sme-acess button:first-child { background:#1351b4;color:white; }
+.sme-acess button:disabled { opacity:.5;cursor:default; }
+.sme-acess label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.sme-acess input { max-width:110px; }
+.sme-acess :focus-visible { outline:3px solid #b8860b;outline-offset:3px; }
+.sme-acess .sme-status { margin:6px 0; font-size:13px; }
+@media(max-width:600px){.sme-acess .sme-controles{gap:6px}.sme-acess select{width:100%}}
